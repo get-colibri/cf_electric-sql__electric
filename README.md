@@ -24,7 +24,7 @@
 
 # Electric <!-- omit in toc -->
 
-D.
+Data platform for agents.
 
 **Table of Contents:**
 
