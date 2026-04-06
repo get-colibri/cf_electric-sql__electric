@@ -24,7 +24,7 @@
 
 # Electric <!-- omit in toc -->
 
-Real-time sync for Postgres.
+D.
 
 **Table of Contents:**
 
@@ -33,7 +33,7 @@ Real-time sync for Postgres.
 - [Getting Started](#getting-started)
 - [HTTP API Docs](#http-api-docs)
 - [Developing Electric](#developing-electric)
-  - [Mac setup](#mac-setup)
+   - [Mac setup](#mac-setup)
 - [Contributing](#contributing)
 - [Support](#support)
 
@@ -43,7 +43,7 @@ Real-time sync for Postgres.
 - [Website](https://electric-sql.com)
 - [About](https://electric-sql.com/about)
 - [Docs](https://electric-sql.com/docs)
-- [Demos](https://electric-sql.com/demos) (also see the [`./examples` folder](./examples))
+- [Demos](https://electric-sql.com/demos) (also see the `./examples`[ folder](./examples))
 
 ## What is Electric?
 
@@ -64,17 +64,20 @@ See the [Quickstart guide](https://electric-sql.com/docs/quickstart) to get up a
 
 For example, using [Docker Compose](https://docs.docker.com/compose/) from the root of this repo:
 
+
 ```sh
 docker compose -f .support/docker-compose.yml up
 ```
 
 You can then use the [HTTP API](https://electric-sql.com/docs/api/http) to sync data from your Postgres. For example, to start syncing the whole `foo` table:
 
+
 ```sh
 curl -i 'http://localhost:3000/v1/shape?table=foo&offset=-1'
 ```
 
-Or use one of the clients or integrations, such as the [`useShape`](https://electric-sql.com/docs/api/integrations/react) React hook:
+Or use one of the clients or integrations, such as the `useShape` React hook:
+
 
 ```jsx
 import { useShape } from '@electric-sql/react'
@@ -104,6 +107,7 @@ We use [asdf](https://asdf-vm.com/) to install Elixir, Erlang, and Node.js. Vers
 
 ### Mac setup
 
+
 ```sh
 brew install asdf
 asdf plugin add nodejs
@@ -123,12 +127,14 @@ Electric has comprehensive test suites for both Elixir and TypeScript components
 
 Install dependencies (if not already done):
 
+
 ```sh
 asdf install
 pnpm install
 ```
 
 Then start the test Postgres database:
+
 
 ```sh
 cd packages/sync-service
@@ -139,6 +145,7 @@ This starts a Docker Compose setup with Postgres configured for logical replicat
 
 To stop the database:
 
+
 ```sh
 mix stop_dev
 ```
@@ -147,6 +154,7 @@ mix stop_dev
 
 **Sync Service:**
 
+
 ```sh
 cd packages/sync-service
 mix test
@@ -154,11 +162,13 @@ mix test
 
 For coverage reports:
 
+
 ```sh
 mix coveralls.html
 ```
 
 **Elixir Client:**
+
 
 ```sh
 cd packages/elixir-client
@@ -171,6 +181,7 @@ TypeScript tests require both the database and a running sync service.
 
 In a separate terminal, start the sync service:
 
+
 ```sh
 cd packages/sync-service
 iex -S mix
@@ -179,6 +190,7 @@ iex -S mix
 Then run the tests:
 
 **Individual Package:**
+
 
 ```sh
 cd packages/typescript-client  # or any other TS package
@@ -189,11 +201,13 @@ pnpm test
 
 From the root directory:
 
+
 ```sh
 pnpm -r test
 ```
 
 For coverage:
+
 
 ```sh
 pnpm coverage
